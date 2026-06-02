@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Guide — Igualada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cuir:#8B4513; --cuir-clair:#C8845A; --creme:#F5EFE6; --ivoire:#FFFDF9;
+  --charbon:#1A1410; --brun:#3D2314; --ocre:#D4943A; --gris:#8A7B72;
+  --accent:#C0392B; --vert:#4A6741;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ivoire);color:var(--charbon);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:62px;background:var(--charbon);border-bottom:2px solid var(--cuir)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:5px;color:var(--creme);text-decoration:none}
+.nav-logo span{color:var(--cuir-clair)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:10.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gris);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--cuir-clair)}
+.nav-cta{background:var(--cuir)!important;color:var(--creme)!important;padding:7px 16px;border-radius:2px}
+
+/* ── HERO ── */
+.hero{margin-top:62px;min-height:88vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{background:var(--charbon);display:flex;flex-direction:column;justify-content:flex-end;padding:80px 64px;position:relative}
+.hero-tag{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--cuir-clair)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,6.5vw,92px);line-height:.94;color:var(--creme);margin-bottom:28px}
+.hero-title em{font-style:italic;color:var(--cuir-clair)}
+.hero-desc{font-size:15px;line-height:1.7;color:var(--gris);max-width:360px;margin-bottom:36px;font-weight:300}
+.hero-btn{display:inline-flex;align-items:center;gap:12px;background:var(--cuir);color:var(--creme);padding:15px 30px;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:500;transition:background .25s;width:fit-content}
+.hero-btn:hover{background:var(--cuir-clair)}
+.hero-right{display:grid;grid-template-rows:1fr 1fr;background:var(--charbon);gap:3px}
+.hero-row{display:grid;grid-template-columns:1.4fr 1fr;gap:3px}
+.hcard{position:relative;overflow:hidden;cursor:pointer}
+.hcard-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.hcard:hover .hcard-bg{transform:scale(1.07)}
+.hcard-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(26,20,16,.82))}
+.hcard-info{position:absolute;bottom:0;left:0;right:0;padding:20px 22px}
+.hcard-cat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:4px;font-weight:500}
+.hcard-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--creme)}
+
+/* ── TICKER ── */
+.ticker{background:var(--cuir);height:42px;overflow:hidden;display:flex;align-items:center}
+.ticker-inner{display:flex;gap:0;animation:ticker 32s linear infinite;white-space:nowrap}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--creme);padding:0 36px;font-weight:500;opacity:.88}
+.td{color:var(--ocre);padding:0}
+
+/* ── SEARCH ── */
+.search-bar{background:var(--creme);padding:40px 60px;display:flex;align-items:center;gap:24px;border-bottom:1px solid rgba(139,69,19,.15);flex-wrap:wrap}
+.search-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gris);white-space:nowrap;font-weight:500}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:440px}
+.search-input{width:100%;background:white;border:1px solid rgba(139,69,19,.2);padding:13px 44px 13px 18px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--charbon);outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--cuir)}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--cuir);font-size:15px;pointer-events:none}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:8px 15px;border:1px solid rgba(139,69,19,.2);cursor:pointer;transition:all .15s;background:white;color:var(--gris)}
+.chip:hover,.chip.active{background:var(--cuir);border-color:var(--cuir);color:var(--creme)}
+
+/* ── SECTION ── */
+.section{padding:96px 60px}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;padding-bottom:22px;border-bottom:1px solid rgba(139,69,19,.18)}
+.sec-label{font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir);margin-bottom:7px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(30px,3.8vw,50px);line-height:1.05;color:var(--charbon)}
+.sec-title em{font-style:italic;color:var(--cuir-clair)}
+.sec-link{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir);text-decoration:none;font-weight:500;display:flex;align-items:center;gap:8px;padding-bottom:2px;border-bottom:1px solid var(--cuir);transition:gap .2s}
+.sec-link:hover{gap:14px}
+
+/* ── CARDS GRID ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--charbon)}
+.card{background:var(--ivoire);padding:34px 30px;cursor:pointer;position:relative;overflow:hidden;transition:background .2s;border:none;text-align:left;width:100%}
+.card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--cuir);transition:width .35s}
+.card:hover::after{width:100%}
+.card:hover{background:var(--creme)}
+.card.dark{background:var(--charbon)}
+.card.dark:hover{background:var(--brun)}
+.card-emoji{font-size:30px;margin-bottom:18px;display:block}
+.card-cat{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir);margin-bottom:9px}
+.card.dark .card-cat{color:var(--cuir-clair)}
+.card-name{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--charbon);margin-bottom:7px;line-height:1.2}
+.card.dark .card-name{color:var(--creme)}
+.card-addr{font-size:11.5px;color:var(--gris);margin-bottom:12px;font-style:italic}
+.card-desc{font-size:12.5px;line-height:1.62;color:#5A4A40;font-weight:300}
+.card.dark .card-desc{color:var(--gris)}
+.card-tag{display:inline-block;margin-top:16px;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;font-weight:500;padding:5px 11px;background:var(--creme);color:var(--cuir);border:1px solid var(--cuir-clair)}
+.card.dark .card-tag{background:var(--cuir);color:var(--creme);border-color:var(--cuir)}
+.card-rating{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:var(--ocre);font-weight:500}
+.card-rating span{color:var(--gris);font-size:11px}
+
+/* ── TOP LIST ── */
+.dark-section{background:var(--charbon)}
+.dark-section .sec-title{color:var(--creme)}
+.dark-section .sec-label{color:var(--cuir-clair)}
+.dark-section .sec-header{border-bottom-color:rgba(200,132,90,.18)}
+.dark-section .sec-link{color:var(--cuir-clair);border-bottom-color:var(--cuir-clair)}
+.tops{display:flex;flex-direction:column}
+.top-item{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:28px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:padding-left .2s}
+.top-item:hover{padding-left:10px}
+.top-item:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.top-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--cuir);line-height:1;opacity:.65}
+.top-cat{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:5px;font-weight:500}
+.top-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--creme);margin-bottom:3px}
+.top-sub{font-size:12.5px;color:var(--gris);font-weight:300}
+.badge{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:5px 13px;border:1px solid;white-space:nowrap}
+.bm{border-color:var(--ocre);color:var(--ocre)}
+.bh{border-color:var(--vert);color:#6A9966}
+.bt{border-color:var(--accent);color:var(--accent)}
+.bl{border-color:var(--gris);color:var(--gris)}
+
+/* ── CULTURE GRID ── */
+.culture-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3px;background:var(--charbon)}
+.ccard{position:relative;overflow:hidden;min-height:400px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
+.ccard-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.ccard:hover .ccard-bg{transform:scale(1.08)}
+.ccard-over{position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(26,20,16,.88))}
+.ccard-body{position:relative;z-index:2;padding:30px}
+.ccard-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:7px;font-weight:500}
+.ccard-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--creme);margin-bottom:7px;line-height:1.2}
+.ccard-desc{font-size:12.5px;color:rgba(245,239,230,.6);font-weight:300;line-height:1.58}
+
+/* ── SPLIT ── */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.split-l{background:var(--cuir);padding:80px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.split-l .sec-label{color:rgba(245,239,230,.55)}
+.split-l .sec-title{color:var(--creme)}
+.split-l .sec-title em{color:var(--ocre)}
+.split-cards{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.scard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);padding:18px 22px;display:flex;align-items:center;gap:18px;cursor:pointer;transition:background .2s}
+.scard:hover{background:rgba(255,255,255,.16)}
+.scard-icon{font-size:26px;flex-shrink:0}
+.scard-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--creme);margin-bottom:2px}
+.scard-sub{font-size:11px;color:rgba(245,239,230,.45)}
+.split-r{background:var(--creme);padding:80px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.evlist{display:flex;flex-direction:column;margin-top:36px}
+.evitem{display:flex;gap:22px;padding:18px 0;border-bottom:1px solid rgba(139,69,19,.14);cursor:pointer;transition:padding-left .2s}
+.evitem:hover{padding-left:8px}
+.evdate-d{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--cuir);line-height:1}
+.evdate-m{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gris)}
+.evdate{min-width:48px;text-align:center}
+.evname{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--charbon);margin-bottom:3px}
+.evsub{font-size:12px;color:var(--gris)}
+
+/* ── NEWSLETTER ── */
+.nl{background:var(--brun);padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.nl-label{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:14px;font-weight:500}
+.nl-title{font-family:'Playfair Display',serif;font-size:clamp(34px,3.8vw,54px);font-weight:700;color:var(--creme);line-height:1.08;margin-bottom:18px}
+.nl-title em{font-style:italic;color:var(--ocre)}
+.nl-desc{font-size:14.5px;color:var(--gris);line-height:1.7;font-weight:300}
+.nl-form{display:flex;flex-direction:column;gap:12px}
+.nl-input{background:rgba(255,255,255,.06);border:1px solid rgba(200,132,90,.28);padding:15px 18px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--creme);outline:none;transition:border-color .2s}
+.nl-input::placeholder{color:rgba(138,123,114,.55)}
+.nl-input:focus{border-color:var(--cuir-clair)}
+.nl-btn{background:var(--cuir);border:none;padding:15px 28px;font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--creme);cursor:pointer;transition:background .2s}
+.nl-btn:hover{background:var(--cuir-clair)}
+.nl-note{font-size:11px;color:rgba(138,123,114,.5);margin-top:2px}
+
+/* ── FOOTER ── */
+footer{background:var(--charbon);padding:60px 60px 36px;border-top:2px solid var(--cuir)}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:56px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:28px}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:5px;color:var(--creme);margin-bottom:14px;display:block}
+.foot-logo span{color:var(--cuir-clair)}
+.foot-tag{font-size:12.5px;color:var(--gris);line-height:1.6;font-weight:300;margin-bottom:22px}
+.foot-socials{display:flex;gap:10px}
+.social{width:34px;height:34px;border:1px solid rgba(200,132,90,.28);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:11px;cursor:pointer;transition:all .2s;text-decoration:none;font-weight:500}
+.social:hover{border-color:var(--cuir-clair);color:var(--cuir-clair)}
+.foot-col-title{font-size:9.5px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:18px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{font-size:12.5px;color:var(--gris);text-decoration:none;transition:color .2s;font-weight:300}
+.foot-links a:hover{color:var(--creme)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center}
+.foot-copy{font-size:11px;color:rgba(138,123,114,.45)}
+.foot-mention{font-size:10px;color:rgba(138,123,114,.35);letter-spacing:2px}
+
+/* ── QUOTE ── */
+.quote{background:var(--ocre);padding:72px 60px;text-align:center;position:relative;overflow:hidden}
+.quote::before{content:'"';position:absolute;top:-60px;left:30px;font-family:'Playfair Display',serif;font-size:420px;color:rgba(0,0,0,.06);line-height:1;pointer-events:none}
+.quote-text{font-family:'Playfair Display',serif;font-size:clamp(22px,3.2vw,42px);font-style:italic;color:var(--charbon);max-width:760px;margin:0 auto 16px;line-height:1.3;position:relative;z-index:1}
+.quote-author{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(26,20,16,.5);font-weight:500}
+
+/* ═══════════════════════════════════════
+   MODAL SYSTEM
+═══════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(26,20,16,.72);opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{position:fixed;bottom:0;left:0;right:0;z-index:1001;max-height:92vh;background:var(--ivoire);transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;overflow:hidden;border-radius:16px 16px 0 0}
+.modal.open{transform:translateY(0)}
+.modal-handle{width:44px;height:4px;background:rgba(139,69,19,.25);border-radius:2px;margin:12px auto 0;flex-shrink:0}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr;flex:1;overflow:hidden;min-height:0}
+
+/* Gallery side */
+.modal-gallery{position:relative;background:var(--charbon);overflow:hidden;min-height:520px}
+.gallery-img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.gallery-img.active{opacity:1}
+.gallery-prev,.gallery-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(26,20,16,.55);border:none;color:var(--creme);width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s;z-index:5;backdrop-filter:blur(4px)}
+.gallery-prev{left:14px}
+.gallery-next{right:14px}
+.gallery-prev:hover,.gallery-next:hover{background:var(--cuir)}
+.gallery-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.gallery-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s}
+.gallery-dot.active{background:var(--cuir-clair)}
+.gallery-badge{position:absolute;top:18px;left:18px;z-index:5;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;font-weight:500;padding:6px 13px;background:var(--cuir);color:var(--creme)}
+
+/* Info side */
+.modal-info{padding:36px 40px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.modal-close{position:absolute;top:18px;right:20px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--gris);z-index:10;line-height:1;padding:6px}
+.modal-close:hover{color:var(--charbon)}
+.modal-cat{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir);margin-bottom:9px}
+.modal-name{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--charbon);line-height:1.1;margin-bottom:10px}
+.modal-stars{display:flex;align-items:center;gap:5px;margin-bottom:14px}
+.stars{color:var(--ocre);font-size:15px;letter-spacing:1px}
+.stars-count{font-size:13px;color:var(--gris);font-weight:400}
+.modal-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.mtag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:5px 11px;border:1px solid rgba(139,69,19,.22);color:var(--cuir);background:var(--creme)}
+.modal-divider{height:1px;background:rgba(139,69,19,.14);margin:18px 0}
+.modal-address{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.modal-address-icon{font-size:15px;margin-top:1px}
+.modal-address-text{font-size:13px;color:var(--gris);font-weight:300;line-height:1.5}
+.modal-phone{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.modal-phone-icon{font-size:15px}
+.modal-phone-text{font-size:13px;color:var(--gris);font-weight:300}
+.modal-desc-label{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir);margin-bottom:8px}
+.modal-desc{font-size:13.5px;line-height:1.7;color:#3D2D25;font-weight:300;margin-bottom:18px}
+.modal-dishes-label{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir);margin-bottom:10px}
+.modal-dishes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.dish-tag{font-size:11px;color:var(--charbon);background:var(--creme);border:1px solid rgba(139,69,19,.18);padding:5px 12px;font-weight:300}
+.modal-hours{margin-bottom:18px}
+.modal-hours-label{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir);margin-bottom:8px}
+.modal-hours-row{display:flex;justify-content:space-between;font-size:12px;color:var(--gris);padding:4px 0;border-bottom:1px solid rgba(139,69,19,.08);font-weight:300}
+.modal-hours-row span:first-child{color:var(--charbon);font-weight:400}
+.modal-actions{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.modal-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.modal-btn-primary{background:var(--cuir);color:var(--creme)}
+.modal-btn-primary:hover{background:var(--cuir-clair)}
+.modal-btn-secondary{background:white;color:var(--cuir);border:1px solid rgba(139,69,19,.3)}
+.modal-btn-secondary:hover{background:var(--creme)}
+.modal-price{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gris);font-weight:300}
+.price-pill{background:var(--creme);border:1px solid rgba(139,69,19,.18);padding:3px 9px;font-size:11px;color:var(--charbon);font-weight:500}
+
+/* Scroll animations */
+.fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:60px 40px 80px}
+  .grid{grid-template-columns:1fr 1fr}
+  .culture-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .nl{grid-template-columns:1fr;gap:40px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:36px}
+  .section,.search-bar,.nl,footer{padding-left:32px;padding-right:32px}
+  .modal-inner{grid-template-columns:1fr}
+  .modal-gallery{min-height:280px}
+}
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr}
+  .culture-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  nav{padding:0 20px}.nav-links{display:none}
+  .section,.search-bar,.nl,footer{padding-left:18px;padding-right:18px}
+  .split-l,.split-r{padding:56px 22px}
+  .modal-info{padding:24px 22px}
+  .top-item{grid-template-columns:60px 1fr}.badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav>
+  <a href="#" class="nav-logo">EL <span>GUIDE</span></a>
+  <ul class="nav-links">
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#tops">Les Tops</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#barcelone">Barcelone</a></li>
+    <li><a href="#nature">Nature</a></li>
+    <li><a href="#newsletter" class="nav-cta">Newsletter</a></li>
+    <li><a href="#events">Événements</a></li>
+    <li><a href="#newsletter" class="nav-cta">Newsletter</a></li>
+  </ul>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Igualada · Anoia · Catalogne</div>
+    <h1 class="hero-title">Le guide<br><em>ultime</em><br>d'Igualada</h1>
+    <p class="hero-desc">Toutes les meilleures adresses de la capitale de l'Anoia. Restaurants, bars, culture, nature — rien ne vous échappe.</p>
+    <a href="#restaurants" class="hero-btn">Explorer les adresses →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-row">
+      <div class="hcard" onclick="openModal('museo')">
+        <div class="hcard-bg" style="background-image:url('https://images.unsplash.com/photo-1601662528567-526cd06f6582?w=800&q=80');background-color:#8B4513"></div>
+        <div class="hcard-overlay"></div>
+        <div class="hcard-info"><div class="hcard-cat">Incontournable</div><div class="hcard-name">Museu de la Pell</div></div>
+      </div>
+      <div class="hcard" onclick="openModal('somiatruites')">
+        <div class="hcard-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80');background-color:#2C1810"></div>
+        <div class="hcard-overlay"></div>
+        <div class="hcard-info"><div class="hcard-cat">★ Coup de cœur · Bib Gourmand Michelin</div><div class="hcard-name">Somiatruites</div></div>
+      </div>
+    </div>
+    <div class="hero-row">
+      <div class="hcard" onclick="openModal('globus')">
+        <div class="hcard-bg" style="background-image:url('https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=800&q=80');background-color:#1565C0"></div>
+        <div class="hcard-overlay"></div>
+        <div class="hcard-info"><div class="hcard-cat">Événement</div><div class="hcard-name">Festival del Globus</div></div>
+      </div>
+      <div class="hcard" onclick="openModal('ouComballa')">
+        <div class="hcard-bg" style="background-image:url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80');background-color:#4A3728"></div>
+        <div class="hcard-overlay"></div>
+        <div class="hcard-info"><div class="hcard-cat">Meilleur bar</div><div class="hcard-name">L'Ou com Balla</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TICKER ════════ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ti">Restaurants</span><span class="ti td">✦</span>
+    <span class="ti">Bars & Cafés</span><span class="ti td">✦</span>
+    <span class="ti">Culture & Musées</span><span class="ti td">✦</span>
+    <span class="ti">Nature & Randonnée</span><span class="ti td">✦</span>
+    <span class="ti">Festivals</span><span class="ti td">✦</span>
+    <span class="ti">Cuir & Artisanat</span><span class="ti td">✦</span>
+    <span class="ti">Montgolfières</span><span class="ti td">✦</span>
+    <span class="ti">Vignobles Anoia</span><span class="ti td">✦</span>
+    <span class="ti">Restaurants</span><span class="ti td">✦</span>
+    <span class="ti">Bars & Cafés</span><span class="ti td">✦</span>
+    <span class="ti">Culture & Musées</span><span class="ti td">✦</span>
+    <span class="ti">Nature & Randonnée</span><span class="ti td">✦</span>
+    <span class="ti">Festivals</span><span class="ti td">✦</span>
+    <span class="ti">Cuir & Artisanat</span><span class="ti td">✦</span>
+    <span class="ti">Montgolfières</span><span class="ti td">✦</span>
+    <span class="ti">Vignobles Anoia</span><span class="ti td">✦</span>
+  </div>
+</div>
+
+<!-- ════════ SEARCH ════════ -->
+<div class="search-bar">
+  <span class="search-label">Chercher</span>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="Un restaurant, un lieu, une activité…">
+    <span class="search-icon">🔍</span>
+  </div>
+  <div class="chips" id="filterChips">
+    <button class="chip active" data-cat="tous">Tous</button>
+    <button class="chip" data-cat="restaurant">Restaurants</button>
+    <button class="chip" data-cat="bar">Bars & Cafés</button>
+    <button class="chip" data-cat="culture">Culture</button>
+    <button class="chip" data-cat="nature">Nature</button>
+  </div>
+</div>
+
+<!-- ════════ CARDS ════════ -->
+<section id="restaurants" class="section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Nos coups de cœur</div>
+      <h2 class="sec-title">Les <em>meilleures</em> tables<br>de la ville</h2>
+    </div>
+    <a href="#" class="sec-link">Voir toutes les adresses →</a>
+  </div>
+
+  <div class="grid" id="mainGrid">
+
+    <button class="card dark fade" data-cat="restaurant" data-id="niwaka" onclick="openModal('niwaka')">
+      <span class="card-emoji">🍣</span>
+      <div class="card-cat">Restaurant · Japonais</div>
+      <div class="card-name">Niwaka</div>
+      <div class="card-addr">Carrer de Galícia, 15 — Igualada</div>
+      <div class="card-desc">La meilleure table japonaise de la région. Sushi, nigiri flambé, gyoza — 4.8 sur Google avec 278 avis. Impossible de passer à Igualada sans.</div>
+      <div class="card-rating">★★★★★ <span>4.8 (278 avis)</span></div>
+      <span class="card-tag">✦ Coup de cœur</span>
+    </button>
+
+    <button class="card fade" data-cat="restaurant" data-id="lapala" onclick="openModal('lapala')">
+      <span class="card-emoji">🥩</span>
+      <div class="card-cat">Restaurant · Cuisine catalane</div>
+      <div class="card-name">La Pala</div>
+      <div class="card-addr">Igualada & environs</div>
+      <div class="card-desc">Cuisine de marché catalane, braises de bois, produits locaux. Cordero a la brasa, calçotada, chasse selon saison. La carte est courte et bien tenue.</div>
+      <div class="card-rating">★★★★☆ <span>4.3 (180 avis)</span></div>
+      <span class="card-tag">Traditionnel</span>
+    </button>
+
+    <button class="card fade" data-cat="bar" data-id="caprici" onclick="openModal('caprici')">
+      <span class="card-emoji">🦑</span>
+      <div class="card-cat">Bar à tapas · Belle place</div>
+      <div class="card-name">El Caprici</div>
+      <div class="card-addr">Carrer de Sant Roc, 11 — Igualada</div>
+      <div class="card-desc">Tapas créatives sur l'une des plus belles places d'Igualada. Pulpo à la brasa, arros caldós de marisc, croquetes maison — cuisine catalane qui surprend. Terrasse parfaite aux beaux jours.</div>
+      <div class="card-rating">★★★★★ <span>4.5 (867 avis)</span></div>
+      <span class="card-tag">★ Incontournable</span>
+    </button>
+
+    <button class="card fade" data-cat="bar" data-id="ouComballa" onclick="openModal('ouComballa')">
+      <span class="card-emoji">🥃</span>
+      <div class="card-cat">Bar · Shots épicés & Copes</div>
+      <div class="card-name">L'Ou com Balla</div>
+      <div class="card-addr">Carrer Sant Jaume, 3 — Igualada</div>
+      <div class="card-desc">Le meilleur bar d'Igualada. Les shots épicés maison sont une légende locale. Ambiance festive, barmaid toujours souriant — impossible de ne pas y retourner.</div>
+      <div class="card-rating">★★★★★ <span>4.5 (363 avis)</span></div>
+      <span class="card-tag">✦ Le meilleur bar</span>
+    </button>
+
+    <button class="card dark fade" data-cat="restaurant" data-id="passadis" onclick="openModal('passadis')">
+      <span class="card-emoji">🫒</span>
+      <div class="card-cat">Restaurant · Tapas</div>
+      <div class="card-name">El Passadís</div>
+      <div class="card-addr">Igualada, Anoia</div>
+      <div class="card-desc">Petite salle conviviale, tapas bien exécutées. Salmorejo, botifarra, carpaccio de pinya. Service rapide, prix honnêtes, clientèle d'habitués fidèles.</div>
+      <div class="card-rating">★★★★☆ <span>4.0 (107 avis)</span></div>
+      <span class="card-tag">✦ Rapport qualité-prix</span>
+    </button>
+
+    <button class="card fade" data-cat="restaurant" data-id="somiatruites" onclick="openModal('somiatruites')">
+      <span class="card-emoji">🌟</span>
+      <div class="card-cat">Restaurant · Bib Gourmand Michelin</div>
+      <div class="card-name">Somiatruites</div>
+      <div class="card-addr">Carrer del Sol, 19 — Barri del Rec, Igualada</div>
+      <div class="card-desc">La meilleure table d'Igualada. Dans une ancienne tannerie réhabilitée. Chef formé chez Via Veneto (1★ Michelin). Cuisine créative à prix doux. Bib Gourmand.</div>
+      <div class="card-rating">★★★★★ <span>4.7 (520 avis)</span></div>
+      <span class="card-tag">★ Coup de cœur</span>
+    </button>
+    <button class="card fade" data-cat="culture" data-id="malasartes" onclick="openModal('malasartes')">
+      <span class="card-emoji">🖋️</span>
+      <div class="card-cat">Tatouage · Studio d'artistes</div>
+      <div class="card-name">Malas Artes Tattoo</div>
+      <div class="card-addr">Av. de Barcelona, 38 — Igualada</div>
+      <div class="card-desc">Le tatoueur incontournable d'Igualada. +10 ans d'expérience. Tatoueuse accueillante, solaire et exceptionnellement douée. Designs sur-mesure à prix accessibles.</div>
+      <div class="card-rating">★★★★★ <span>4.8 (75 avis)</span></div>
+      <span class="card-tag">✦ Recommandé</span>
+    </button>
+
+    <button class="card fade" data-cat="culture" data-id="museo" onclick="openModal('museo')">
+      <span class="card-emoji">🏛️</span>
+      <div class="card-cat">Musée · Patrimoine industriel</div>
+      <div class="card-name">Museu de la Pell</div>
+      <div class="card-addr">Igualada, Anoia</div>
+      <div class="card-desc">Ancienne tannerie reconvertie en musée de référence. Trois sections : la tannerie historique, le cuir dans l'histoire, l'univers contemporain du cuir.</div>
+      <div class="card-rating">★★★★★ <span>4.7 (320 avis)</span></div>
+      <span class="card-tag">Incontournable</span>
+    </button>
+
+    <button class="card dark fade" data-cat="nature" data-id="globus" onclick="openModal('globus')">
+      <span class="card-emoji">🎈</span>
+      <div class="card-cat">Activité · Montgolfière</div>
+      <div class="card-name">Globus Kon-Tiki</div>
+      <div class="card-addr">Igualada — Vallée de l'Anoia</div>
+      <div class="card-desc">La référence régionale pour les vols en montgolfière. Igualada est l'une des capitales mondiales de ce sport. La vallée de l'Anoia vue d'en haut est spectaculaire.</div>
+      <div class="card-rating">★★★★★ <span>4.9 (410 avis)</span></div>
+      <span class="card-tag">✦ Must-do</span>
+    </button>
+
+    <button class="card dark fade" data-cat="nature" data-id="ingravita" onclick="openModal('ingravita')">
+      <span class="card-emoji">🧗</span>
+      <div class="card-cat">Sport · Escalade indoor</div>
+      <div class="card-name">Ingravita Rocòdrom</div>
+      <div class="card-addr">Carrer Sebastià Artés, 29 — Igualada</div>
+      <div class="card-desc">Le rocòdrom le plus haut de Catalogne — 17 mètres, 3 niveaux, boulder & corde. Installé dans une ancienne usine textile. Tous niveaux. Poke restaurant sur place.</div>
+      <div class="card-rating">★★★★★ <span>4.6 (116 avis)</span></div>
+      <span class="card-tag">✦ Unique en Catalogne</span>
+    </button>
+
+  </div>
+</section>
+
+<!-- ════════ QUOTE ════════ -->
+<div class="quote">
+  <p class="quote-text">Igualada n'est pas une ville que l'on traverse. C'est une ville que l'on découvre.</p>
+  <p class="quote-author">— El Guide · Igualada</p>
+</div>
+
+<!-- ════════ TOP LIST ════════ -->
+<section id="tops" class="section dark-section">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Sélection éditoriale</div>
+      <h2 class="sec-title">Les incontournables<br>d'<em>Igualada</em></h2>
+    </div>
+    <a href="#" class="sec-link">Voir tous les tops →</a>
+  </div>
+  <div class="tops">
+    <div class="top-item fade" onclick="openModal('somiatruites')">
+      <div class="top-num">01</div>
+      <div><div class="top-cat">Restaurant · Bib Gourmand Michelin</div><div class="top-name">Somiatruites</div><div class="top-sub">La meilleure table d'Igualada. Ancienne tannerie réhabilitée, chef formé chez Via Veneto, prix doux.</div></div>
+      <span class="badge bm">★ Coup de cœur</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('niwaka')">
+      <div class="top-num">02</div>
+      <div><div class="top-cat">Restaurant · Japonais</div><div class="top-name">Niwaka</div><div class="top-sub">Meilleur sushi dans un rayon de 60 km. Note 4.8/5 sur 278 avis Google.</div></div>
+      <span class="badge bt">Trending</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('caprici')">
+      <div class="top-num">03</div>
+      <div><div class="top-cat">Bar à tapas · Belle place</div><div class="top-name">El Caprici</div><div class="top-sub">Pulpo à la brasa, arros caldós, terrasse — la table tendance d'Igualada.</div></div>
+      <span class="badge bt">Trending</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('ouComballa')">
+      <div class="top-num">04</div>
+      <div><div class="top-cat">Bar · Shots épicés</div><div class="top-name">L'Ou com Balla</div><div class="top-sub">Le meilleur bar d'Igualada. Shots épicés légendaires, barmaid toujours souriant.</div></div>
+      <span class="badge bm">Must-do</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('montserrat')">
+      <div class="top-num">05</div>
+      <div><div class="top-cat">Excursion · ~30 min en voiture</div><div class="top-name">Monastère de Montserrat</div><div class="top-sub">Le cœur spirituel de la Catalogne. Coucher de soleil, nonnes bénédictines, Vierge Noire.</div></div>
+      <span class="badge bm">Must-do</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('cementiri')">
+      <div class="top-num">06</div>
+      <div><div class="top-cat">Architecture · Entrée libre · À Igualada</div><div class="top-name">Cimetière d'Igualada — Miralles & Pinós</div><div class="top-sub">Chef-d'œuvre au MoMA de New York. Béton brut dans le paysage. Gratuit.</div></div>
+      <span class="badge bh">Pépite</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('museo')">
+      <div class="top-num">07</div>
+      <div><div class="top-cat">Musée · Patrimoine industriel · Identité d'Igualada</div><div class="top-name">Museu de la Pell d'Igualada</div><div class="top-sub">L'ancienne tannerie reconvertie en musée du cuir. L'âme industrielle et culturelle d'Igualada.</div></div>
+      <span class="badge bm">Must-see</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('globus')">
+      <div class="top-num">08</div>
+      <div><div class="top-cat">Aventure · Montgolfière · Capitale mondiale</div><div class="top-name">Globus Kon-Tiki</div><div class="top-sub">Igualada, capitale mondiale de la montgolfière. La vallée de l'Anoia vue du ciel.</div></div>
+      <span class="badge bm">Must-do</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('ingravita')">
+      <div class="top-num">09</div>
+      <div><div class="top-cat">Sport · Escalade indoor · Le plus haut de Catalogne</div><div class="top-name">Ingravita Rocòdrom</div><div class="top-sub">17 mètres, 3 niveaux, boulder & corde dans une ancienne usine textile. Poke restaurant sur place.</div></div>
+      <span class="badge bh">Pépite</span>
+    </div>
+    <div class="top-item fade" onclick="openModal('malasartes')">
+      <div class="top-num">10</div>
+      <div><div class="top-cat">Tatouage · Studio d'artistes · Prix doux</div><div class="top-name">Malas Artes Tattoo</div><div class="top-sub">La meilleure tatoueuse d'Igualada — accueillante, solaire et exceptionnellement douée. Designs sur-mesure.</div></div>
+      <span class="badge bt">Recommandé</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CULTURE GRID ════════ -->
+<section id="culture" style="padding:0;margin:0">
+  <div style="padding:80px 60px 48px">
+    <div class="sec-header">
+      <div><div class="sec-label">À voir absolument</div><h2 class="sec-title">Culture &<br><em>patrimoine</em></h2></div>
+    </div>
+  </div>
+  <div class="culture-grid">
+    <div class="ccard fade" onclick="openModal('museo')" style="cursor:pointer">
+      <div class="ccard-bg" style="background-image:url('https://images.unsplash.com/photo-1586339949916-3e9457bef6d3?w=900&q=80');background-color:#8B4513"></div>
+      <div class="ccard-over"></div>
+      <div class="ccard-body">
+        <div class="ccard-label">Musée · Patrimoine industriel</div>
+        <div class="ccard-title">Museu de la Pell d'Igualada i Comarcal de l'Anoia</div>
+        <div class="ccard-desc">Installé dans une ancienne tannerie du XIXe siècle, ce musée retrace l'histoire du cuir catalan depuis le tannage végétal jusqu'aux techniques industrielles modernes. Collection de peaux, outils, machines et archives exceptionnelle.</div>
+      </div>
+    </div>
+    <div class="ccard fade" onclick="openModal('cementiri')" style="cursor:pointer">
+      <div class="ccard-bg" style="background-image:url('data:image/jpeg;base64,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');background-size:cover;background-position:center;background-color:#1a1410"></div>
+      <div class="ccard-over"></div>
+      <div class="ccard-body">
+        <div class="ccard-label">Architecture · Entrée libre</div>
+        <div class="ccard-title">Cementiri Nou — Miralles & Pinós</div>
+        <div class="ccard-desc">Chef-d'œuvre au MoMA de New York. Terrasses de béton intégrées dans le paysage. Visite silencieuse et puissante.</div>
+      </div>
+    </div>
+    <div class="ccard fade" onclick="openModal('montserrat')" style="cursor:pointer">
+      <div class="ccard-bg" style="background-image:url('data:image/jpeg;base64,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');background-size:cover;background-position:center;background-color:#3D2314"></div>
+      <div class="ccard-over"></div>
+      <div class="ccard-body">
+        <div class="ccard-label">Excursion · ~30 min en voiture</div>
+        <div class="ccard-title">Monastère de Montserrat</div>
+        <div class="ccard-desc">Le cœur spirituel de la Catalogne. Coucher de soleil inoubliable, nonnes bénédictines, randonnée dans le massif.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MONTSERRAT DÉTAIL ════════ -->
+<section style="background:var(--brun);padding:72px 60px;background-image:url('data:image/jpeg;base64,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');background-size:cover;background-position:center;background-blend-mode:multiply;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start">
+    <div>
+      <div style="font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:10px">Incontournable · À 30 min d'Igualada</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;color:var(--creme);line-height:1.05;margin-bottom:20px">Monastère de<br><em style="color:var(--ocre)">Montserrat</em></h2>
+      <p style="font-size:14px;line-height:1.8;color:var(--gris);font-weight:300;margin-bottom:24px">Le massif de Montserrat est le cœur spirituel et naturel de la Catalogne. Si vous avez de la chance, vous croiserez les <strong style="color:var(--creme)">sœurs bénédictines</strong> du monastère dans les allées — une rencontre rare et inoubliable.</p>
+      <div style="padding:16px 18px;background:rgba(212,148,58,.12);border-left:3px solid var(--ocre);margin-bottom:20px">
+        <div style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--ocre);margin-bottom:6px">🌅 Meilleur poste coucher de soleil</div>
+        <div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.7">Montez vers <strong style="color:var(--creme)">Sant Joan</strong> ou prenez le sentier de <strong style="color:var(--creme)">Sant Jeroni</strong> (point culminant) : lumière dorée sur toute la vallée de l'Anoia, avec Igualada en contrebas. C'est le meilleur poste du secteur.</div>
+      </div>
+      <div style="padding:16px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+        <div style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:6px">⚠️ Aucun transport en commun depuis Igualada</div>
+        <div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.6">Pour rejoindre Montserrat depuis Igualada, il faut obligatoirement un véhicule personnel ou un taxi.</div>
+      </div>
+    </div>
+    <div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:14px">Comment y aller ?</div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,132,90,.2);padding:18px 20px;margin-bottom:12px">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="font-size:24px;flex-shrink:0">🚗</span>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--creme);margin-bottom:5px">En voiture · ~30 min</div>
+              <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.7">Depuis Igualada, prendre la <strong style="color:var(--creme)">C-37</strong> direction sud vers El Bruc. À El Bruc, suivre les panneaux <strong style="color:var(--creme)">"Montserrat"</strong>. La route monte en lacets jusqu'au parking du monastère (payant). Environ 32 km, 30-35 minutes.</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,132,90,.2);padding:18px 20px">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="font-size:24px;flex-shrink:0">🥾</span>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--creme);margin-bottom:5px">À pied · ~22 km · 5-7h</div>
+              <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.7">Le <strong style="color:var(--creme)">Camí de Sant Jaume</strong> (balisage GR blanc-jaune) relie Igualada à Montserrat — c'est l'itinéraire de pèlerinage historique vers Saint-Jacques-de-Compostelle. 22 km environ, dénivelé positif ~800m. Niveau intermédiaire. Prévoir une journée complète, de l'eau et de bonnes chaussures. Départ recommandé à l'aube.</div>
+              <div style="margin-top:8px;font-size:11px;color:var(--cuir-clair);font-style:italic">💡 Option : faire à pied <em>aller</em> et revenir en taxi ou covoiturage.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BARCELONE ════════ -->
+<section id="barcelone" style="padding:0;margin:0">
+  <div style="position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1600&q=80');background-size:cover;background-position:center 60%;background-color:#1a1410"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,20,16,1) 0%,rgba(26,20,16,.55) 55%,rgba(26,20,16,.1) 100%)"></div>
+    <div style="position:relative;z-index:2;padding:64px 60px;width:100%">
+      <div style="font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:12px">Excursion · À 60 km · 1h30 en train</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(38px,5.5vw,72px);font-weight:700;color:var(--creme);line-height:1;margin-bottom:16px">Une journée<br><em style="color:var(--ocre)">à Barcelone</em></h2>
+      <p style="font-size:15px;line-height:1.7;color:rgba(245,239,230,.6);max-width:500px;margin-bottom:28px;font-weight:300">À portée de train depuis Igualada. Une journée bien organisée permet d'en voir l'essentiel — à condition de réserver à l'avance !</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button onclick="openTransport('train')" style="background:rgba(255,255,255,.07);border:1px solid rgba(200,132,90,.4);padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;transition:background .2s" onmouseover="this.style.background='rgba(200,132,90,.18)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+          <span style="font-size:22px">🚂</span>
+          <div><div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);font-weight:500;margin-bottom:2px">Train FGC R6</div><div style="font-size:12px;color:var(--creme)">~1h30 · Toutes les heures</div><div style="font-size:10px;color:rgba(245,239,230,.4);margin-top:1px">Voir les horaires →</div></div>
+        </button>
+        <button onclick="openTransport('bus')" style="background:rgba(255,255,255,.07);border:1px solid rgba(200,132,90,.4);padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;transition:background .2s" onmouseover="this.style.background='rgba(200,132,90,.18)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+          <span style="font-size:22px">🚌</span>
+          <div><div style="font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);font-weight:500;margin-bottom:2px">Bus Monbus E5</div><div style="font-size:12px;color:var(--creme)">~1h05 · Plus rapide</div><div style="font-size:10px;color:rgba(245,239,230,.4);margin-top:1px">Voir les horaires →</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--charbon);padding:72px 60px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
+
+      <div>
+        <div style="font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:10px">Incontournables</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--creme);margin-bottom:28px">Que visiter ?</h3>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--cuir);line-height:1;min-width:36px;opacity:.7">01</div>
+            <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Sagrada Família</div><span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:3px 8px;border:1px solid var(--accent);color:var(--accent)">⚠ Réserver</span></div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6;margin-bottom:5px">Le chef-d'œuvre de Gaudí. Compter 2h minimum.</div><div style="font-size:11px;color:var(--cuir-clair);font-style:italic">⏰ Réserver <strong style="color:var(--ocre)">au moins 1 semaine à l'avance</strong> sur sagradafamilia.org</div></div>
+          </div>
+          <div style="display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--cuir);line-height:1;min-width:36px;opacity:.7">02</div>
+            <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Barri Gòtic</div><span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:3px 8px;border:1px solid #6A9966;color:#6A9966">Gratuit</span></div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6">Ruelles médiévales, cathédrale, Pont del Bisbe. Se perdre c'est le but.</div></div>
+          </div>
+          <div style="display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--cuir);line-height:1;min-width:36px;opacity:.7">03</div>
+            <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Passeig de Gràcia</div><span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:3px 8px;border:1px solid var(--ocre);color:var(--ocre)">Must-see</span></div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6;margin-bottom:5px">Casa Batlló, Casa Milà (La Pedrera) — l'architecture Gaudí à son sommet.</div><div style="font-size:11px;color:var(--cuir-clair);font-style:italic">⏰ La Pedrera : réserver quelques jours à l'avance.</div></div>
+          </div>
+          <div style="display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--cuir);line-height:1;min-width:36px;opacity:.7">04</div>
+            <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Park Güell</div><span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:3px 8px;border:1px solid var(--accent);color:var(--accent)">⚠ Réserver</span></div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6;margin-bottom:5px">Mosaïques de Gaudí avec vue panoramique sur la ville.</div><div style="font-size:11px;color:var(--cuir-clair);font-style:italic">⏰ Réserver sur parkguell.barcelona</div></div>
+          </div>
+          <div style="display:flex;gap:18px;padding:18px 0">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--cuir);line-height:1;min-width:36px;opacity:.7">05</div>
+            <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:3px"><div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">La Barceloneta</div><span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:500;padding:3px 8px;border:1px solid #6A9966;color:#6A9966">Gratuit</span></div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6">La plage urbaine de Barcelone. Parfait pour finir la journée.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:10px">Gastronomie & Shopping</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--creme);margin-bottom:28px">Où manger & chiner ?</h3>
+
+        <!-- Boqueria -->
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,132,90,.25);overflow:hidden;margin-bottom:16px">
+          <div style="background:linear-gradient(135deg,rgba(61,35,20,.95),rgba(26,20,16,1));padding:18px 20px;display:flex;align-items:center;gap:14px">
+            <span style="font-size:32px">🥩</span>
+            <div>
+              <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);font-weight:500;margin-bottom:4px">Marché · Las Ramblas</div>
+              <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--creme)">Mercat de la Boqueria</div>
+            </div>
+          </div>
+          <div style="padding:16px 18px">
+            <div style="font-size:12.5px;color:var(--gris);line-height:1.7;font-weight:300;margin-bottom:12px">Le marché couvert emblématique de Barcelone, sur les Ramblas depuis 1217. Des centaines d'étals — et surtout les <strong style="color:var(--creme)">bocadillos de jamón ibérico de bellota</strong> qui font partie des meilleures choses que vous mangerez en Espagne. Bar Pinotxo et El Quim sont les adresses mythiques à l'intérieur.</div>
+            <div style="font-size:11px;color:var(--cuir-clair);font-style:italic;padding:8px 12px;border-left:2px solid var(--cuir);background:rgba(200,132,90,.07)">💡 Arriver tôt (avant 9h) pour éviter la foule et avoir de la place aux bars.</div>
+          </div>
+        </div>
+
+        <!-- Els Encants -->
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,132,90,.25);overflow:hidden;margin-bottom:16px">
+          <div style="background:linear-gradient(135deg,rgba(61,35,20,.9),rgba(26,20,16,1));height:80px;position:relative;display:flex;align-items:center;padding:0 18px;gap:14px">
+            <div style="font-size:28px">🏪</div>
+            <div>
+              <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);font-weight:500;margin-bottom:2px">Marché aux puces · Glòries</div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Mercat dels Encants</div>
+            </div>
+          </div>
+          <div style="padding:16px 18px">
+            <div style="font-size:12.5px;color:var(--gris);line-height:1.7;font-weight:300;margin-bottom:12px">Le plus grand marché aux puces de Barcelone, juste à côté du Museu del Disseny (Musée du Design) à la Plaça de les Glòries. Sous son impressionnant toit en miroir, des centaines de stands de friperies, meubles vintage, antiquités, livres, curiosités. L'endroit idéal pour trouver son bonheur. Ouvert les <strong style="color:var(--creme)">lundis, mercredis, vendredis et samedis de 9h à 20h</strong>.</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Vintage</span>
+              <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Antiquités</span>
+              <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Friperie</span>
+              <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Près Museu Disseny</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(212,148,58,.1);border:1px solid rgba(212,148,58,.25);padding:16px 18px">
+          <div style="font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--ocre);margin-bottom:6px">Conseil</div>
+          <div style="font-size:12px;color:var(--gris);line-height:1.7;font-weight:300">Les restaurants barcelonais mangent <strong style="color:var(--creme)">tard</strong> : déjeuner à 14h, dîner à 21h. Si vous rentrez le soir, prévoyez de dîner sur place avant le dernier train (~22h11 depuis Barcelone).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BARCELONE LA NUIT ════════ -->
+<section style="background:var(--charbon);padding:72px 60px;border-top:2px solid var(--cuir)">
+  <div style="margin-bottom:52px">
+    <div style="font-size:9.5px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:10px">Vida nocturna</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:700;color:var(--creme);line-height:1.05">Barcelone<br><em style="color:var(--ocre)">la nuit</em></h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px">
+
+    <!-- Bars historiques -->
+    <div>
+      <div style="font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(200,132,90,.2)">🍸 Bars dans les vieux quartiers</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+
+        <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--creme)">Bar Marsella</div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--ocre);color:var(--ocre)">Depuis 1820</span>
+          </div>
+          <div style="font-size:11px;color:var(--cuir-clair);margin-bottom:6px">El Raval · Carrer dels Escudellers Blanchs, 1</div>
+          <div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.65">Le plus vieux bar de Barcelone — plus de 200 ans d'histoire. Un musée vivant avec des bouteilles d'époque sur les étagères. Spécialité : l'<strong style="color:var(--creme)">absinthe servie à l'ancienne</strong>, avec morceau de sucre et eau. Fréquenté par Hemingway, Picasso et Gaudí.</div>
+        </div>
+
+        <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--creme)">El Xampanyet</div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid #6A9966;color:#6A9966">Classique</span>
+          </div>
+          <div style="font-size:11px;color:var(--cuir-clair);margin-bottom:6px">El Born · Carrer de Montcada, 22</div>
+          <div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.65">Le bar à cava emblématique d'El Born, toujours bondé. Azulejos bleus, tapas maison, <strong style="color:var(--creme)">cava maison à prix doux</strong>. Dans la rue la plus pittoresque de Barcelone, à deux pas du musée Picasso.</div>
+        </div>
+
+        <div style="padding:20px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--creme)">Paradiso</div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--accent);color:var(--accent)">Speakeasy</span>
+          </div>
+          <div style="font-size:11px;color:var(--cuir-clair);margin-bottom:6px">El Born · Carrer de Rera Palau, 4</div>
+          <div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.65">Caché derrière une <strong style="color:var(--creme)">porte de réfrigérateur</strong> dans une boutique de pastrami. À l'intérieur : décor en bois courbe spectaculaire, cocktails théâtraux. L'un des meilleurs bars à cocktails d'Europe. File d'attente via QR code — prévoyez à l'avance.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clubs -->
+    <div>
+      <div style="font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(200,132,90,.2)">🎶 Boîtes de nuit</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(200,132,90,.15);padding:18px 20px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">MOOG</div>
+              <div style="font-size:11px;color:var(--cuir-clair);margin-top:2px">El Raval · Arc del Teatre, 3</div>
+            </div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid #6A5ACD;color:#9A8AFF;white-space:nowrap">⚡ Techno</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.65">L'un des clubs techno les plus légendaires d'Espagne. Petite salle au sous-sol, grande intensité. Techno, minimal, acid house au rez-de-chaussée — indie et electronics à l'étage. Entrée très accessible. Ouvert 365 jours par an.</div>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(200,132,90,.15);padding:18px 20px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Opium Barcelona</div>
+              <div style="font-size:11px;color:var(--cuir-clair);margin-top:2px">Port Olímpic · Passeig Marítim, 34</div>
+            </div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--ocre);color:var(--ocre);white-space:nowrap">🎵 Commercial</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.65">Le club de plage emblématique de Barcelone sur la Barceloneta. DJ sets commercial, R&B, pop internationale. Terrasse en bord de mer. Ambiance glamour, clientèle mélangée touristes/locaux. Tarif entrée variable selon les soirs.</div>
+        </div>
+
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(200,132,90,.15);padding:18px 20px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--creme)">Antilla Salsa Barcelona</div>
+              <div style="font-size:11px;color:var(--cuir-clair);margin-top:2px">Eixample · Carrer Viladomat, 211</div>
+            </div>
+            <span style="font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid #E87040;color:#E87040;white-space:nowrap">🌴 Latino</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.65">La légendaire "salsoteca" de Barcelone depuis <strong style="color:var(--creme)">1993</strong>. Salsa, bachata, merengue, kizomba — deux salles avec ambiances musicales différentes. <strong style="color:var(--creme)">Cours de danse gratuits</strong> donnés par les Salsa-Boys avant minuit. Le classique incontournable si vous aimez danser.</div>
+        </div>
+
+      </div>
+      <div style="margin-top:16px;padding:12px 16px;background:rgba(212,148,58,.08);border-left:2px solid var(--ocre)">
+        <div style="font-size:11px;color:var(--gris);font-weight:300;line-height:1.6">💡 Les clubs de Barcelone commencent vraiment à vivre <strong style="color:var(--creme)">après 1h du matin</strong>. Prévoyez de rater le dernier train si vous comptez profiter de la nuit — ou réservez un hôtel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MODAL TRANSPORT ════════ -->
+<div class="modal-overlay" id="transport-overlay" onclick="closeTransport()"></div>
+<div id="transport-modal" style="position:fixed;top:0;right:-500px;bottom:0;width:460px;z-index:1002;background:var(--charbon);border-left:2px solid var(--cuir);overflow-y:auto;transition:right .4s cubic-bezier(.32,.72,0,1)">
+  <div style="padding:26px 30px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--charbon);border-bottom:1px solid rgba(200,132,90,.15);padding-bottom:18px;z-index:2">
+    <div id="transport-title" style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--creme)"></div>
+    <button onclick="closeTransport()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--gris)">✕</button>
+  </div>
+  <div id="transport-body" style="padding:24px 30px 48px"></div>
+</div>
+<style>
+#transport-modal.open{right:0!important}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.trow:last-child{border-bottom:none}
+.ttime{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--creme);letter-spacing:1px}
+.tarr{font-size:12px;color:var(--gris);font-weight:300}
+.thead{font-size:9px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--cuir-clair);margin:22px 0 10px}
+.tsec{background:rgba(255,255,255,.04);border:1px solid rgba(200,132,90,.15);padding:14px 16px;margin-bottom:12px}
+.tlabel{font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:4px}
+.tval{font-size:13px;color:var(--gris);font-weight:300;line-height:1.6}
+</style>
+
+<!-- ════════ SPLIT ════════ -->
+
+<div class="split">
+  <div class="split-l" id="nature">
+    <div>
+      <div class="sec-label">Sorties & activités</div>
+      <h2 class="sec-title">Nature &<br><em>air libre</em></h2>
+      <div class="split-cards">
+        <div class="scard" onclick="openModal('globus')">
+          <div class="scard-icon">🎈</div>
+          <div><div class="scard-name">Vol en montgolfière</div><div class="scard-sub">Globus Kon-Tiki · Vallée de l'Anoia</div></div>
+        </div>
+        <div class="scard">
+          <div class="scard-icon">🦕</div>
+          <div><div class="scard-name">Paléontologie à Pierola</div><div class="scard-sub">Els Hostalets · 15 km d'Igualada</div></div>
+        </div>
+        <div class="scard">
+          <div class="scard-icon">🍇</div>
+          <div><div class="scard-name">Ruta entre vignobles</div><div class="scard-sub">Penedès · À vélo ou à pied</div></div>
+        </div>
+        <div class="scard" onclick="openModal('ingravita')">
+          <div class="scard-icon">🧗</div>
+          <div><div class="scard-name">Escalade — Ingravita</div><div class="scard-sub">Le rocòdrom le plus haut de Catalogne · 17m</div></div>
+        </div>
+        <div class="scard">
+          <div class="scard-icon">🚴</div>
+          <div><div class="scard-name">Location de vélos — La baCiCleta</div><div class="scard-sub">Vélos électriques · Livraison & logistique · Anoia</div></div>
+        </div>
+        <div class="scard" onclick="openModal('malasartes')">
+          <div class="scard-icon">🖋️</div>
+          <div><div class="scard-name">Malas Artes Tattoo</div><div class="scard-sub">Tatouages sur-mesure · Prix doux · Av. Barcelona 38</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vélo location block -->
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,132,90,.2);padding:20px 22px;margin:0 0 0 0">
+      <div style="font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--cuir-clair);margin-bottom:10px">🚴 Location de vélos dans l'Anoia</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--creme);margin-bottom:8px">La baCiCleta</div>
+      <div style="font-size:12.5px;color:var(--gris);font-weight:300;line-height:1.7;margin-bottom:10px">Le loueur de vélos électriques de référence dans l'Anoia. Idéal pour explorer les vignobles, villages médiévaux et paysages de la région à votre rythme. Location, transport et logistique inclus — en couple, en groupe, pour quelques heures ou plusieurs jours.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">E-bike</span>
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Livraison incluse</span>
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Demi-journée / journée</span>
+        <span style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;padding:3px 9px;border:1px solid rgba(200,132,90,.3);color:var(--cuir-clair)">Tous niveaux</span>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--cuir-clair);font-style:italic">📍 Via anoiaturisme.cat · Réservation recommandée</div>
+    </div>
+  </div>
+  <div class="split-r" id="events">
+    <div>
+      <div class="sec-label">Agenda</div>
+      <h2 class="sec-title" style="color:var(--charbon)">Les rendez-vous<br><em>de l'année</em></h2>
+      <div class="evlist">
+        <div class="evitem"><div class="evdate"><div class="evdate-d">JUN</div><div class="evdate-m">2026</div></div><div><div class="evname">Festival Internacional del Globus</div><div class="evsub">Le plus grand rassemblement de montgolfières d'Espagne.</div></div></div>
+        <div class="evitem"><div class="evdate"><div class="evdate-d">AGO</div><div class="evdate-m">2026</div></div><div><div class="evname">Festa Major d'Igualada</div><div class="evsub">Concerts, géants, sardanes — la fête catalane au centre-ville.</div></div></div>
+        <div class="evitem"><div class="evdate"><div class="evdate-d">OCT</div><div class="evdate-m">2026</div></div><div><div class="evname">Mercat del Cuir</div><div class="evsub">Artisans, maroquiniers, tanneurs — la filière cuir catalane en vitrine.</div></div></div>
+        <div class="evitem"><div class="evdate"><div class="evdate-d">MAR</div><div class="evdate-m">2026</div></div><div><div class="evname">Carnaval d'Igualada</div><div class="evsub">L'un des carnavals les plus animés de Catalogne intérieure.</div></div></div>
+        <div class="evitem"><div class="evdate"><div class="evdate-d">NOV</div><div class="evdate-m">2026</div></div><div><div class="evname">Fira de la Tardor</div><div class="evsub">Produits du terroir et artisanat de l'Anoia.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ NEWSLETTER ════════ -->
+<section id="newsletter" class="nl">
+  <div>
+    <div class="nl-label">Ne rien rater</div>
+    <h2 class="nl-title">Les meilleures adresses<br>d'<em>Igualada</em><br>dans votre boîte mail</h2>
+    <p class="nl-desc">Nouveaux restaurants, événements, pépites cachées — notre lettre hebdomadaire pour profiter d'Igualada comme un local.</p>
+  </div>
+  <div>
+    <form class="nl-form" onsubmit="handleNl(event)">
+      <input type="email" class="nl-input" placeholder="votre@email.com" required>
+      <button type="submit" class="nl-btn">S'abonner à la newsletter</button>
+      <p class="nl-note">Gratuit · Désabonnement en un clic · Aucun spam</p>
+    </form>
+    <div id="nl-ok" style="display:none;margin-top:20px;color:var(--cuir-clair);font-size:14px;font-weight:300">
+      Bienvenu·e dans la communauté El Guide Igualada !
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <span class="foot-logo">EL <span>GUIDE</span></span>
+      <p class="foot-tag">Le guide lifestyle de la capitale de l'Anoia. Restaurants, culture, nature et bonnes adresses pour vivre Igualada pleinement.</p>
+      <div class="foot-socials">
+        <a href="#" class="social">ig</a>
+        <a href="#" class="social">tt</a>
+        <a href="#" class="social">fb</a>
+        <a href="#" class="social">pt</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title">Explorer</div>
+      <ul class="foot-links">
+        <li><a href="#">Restaurants</a></li>
+        <li><a href="#">Bars & Cafés</a></li>
+        <li><a href="#">Culture & Musées</a></li>
+        <li><a href="#">Nature & Activités</a></li>
+        <li><a href="#">Shopping</a></li>
+        <li><a href="#">Hébergements</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Le guide</div>
+      <ul class="foot-links">
+        <li><a href="#">Les Tops</a></li>
+        <li><a href="#">Nouveautés</a></li>
+        <li><a href="#">Événements</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Contact</div>
+      <ul class="foot-links">
+        <li><a href="#">Proposer une adresse</a></li>
+        <li><a href="#">Je suis une marque</a></li>
+        <li><a href="#">J'ai un événement</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2026 El Guide Igualada — Tous droits réservés</p>
+    <p class="foot-mention">IGUALADA · ANOIA · CATALOGNE</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="overlay" onclick="closeModal()"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-handle"></div>
+  <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+  <div class="modal-inner">
+    <!-- Gallery -->
+    <div class="modal-gallery" id="gallery">
+      <!-- injected by JS -->
+    </div>
+    <!-- Info -->
+    <div class="modal-info" id="modalInfo">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+/* ─── DATA ─── */
+const places = {
+  somiatruites: {
+    cat: 'Restaurant · Cuisine actuelle · ★ Bib Gourmand Michelin',
+    name: 'Somiatruites',
+    badge: '★ Coup de cœur',
+    rating: 4.7,
+    reviews: 520,
+    price: '€€',
+    addr: 'Carrer del Sol, 19, 08700 Igualada — Barri del Rec',
+    phone: '+34 938 04 69 00',
+    website: 'https://somiatruites.eu',
+    maps: 'https://maps.google.com/?q=Somiatruites+Igualada+Carrer+del+Sol+19',
+    tags: ['Bib Gourmand Michelin', 'Cuisine actuelle', 'Prix doux', 'Ancienne tannerie', 'Hôtel'],
+    dishes: ['Flors de carbassa', 'Magret de canard', 'Menú del dia (semaine)', 'Burger maison', 'Desserts créatifs', 'Cuina de mercat'],
+    desc: 'La meilleure adresse d\'Igualada, distinguée par le Bib Gourmand Michelin. Installé dans une ancienne tannerie du Barri del Rec réhabilitée par l\'architecte Xavier Andrés, frère du chef David Andrés — formé chez Via Veneto (Barcelone, 1 étoile Michelin). Murs en pierre, briques apparentes, mobilier design et découpes de cuir au plafond en hommage à l\'histoire du bâtiment. Cuisine actuelle et créative, ancrée dans la tradition catalane, à prix vraiment accessibles. Menú du midi en semaine qui change chaque semaine. 7 chambres d\'hôtel au-dessus pour ceux qui veulent prolonger la soirée.',
+    hours: [['Mardi–Vendredi déjeuner', '13:00 – 15:30'], ['Jeudi–Samedi dîner', '20:30 – 22:30'], ['Lundi', 'Fermé']],
+    images: [
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85',
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=85',
+    ]
+  },
+  niwaka: {
+    cat: 'Restaurant · Japonais',
+    name: 'Niwaka',
+    badge: '★ Coup de cœur',
+    rating: 4.8,
+    reviews: 278,
+    price: '€€€',
+    addr: 'Carrer de Galícia, 15, 08700 Igualada',
+    phone: '+34 937 67 85 41',
+    website: 'https://maps.google.com/?q=Niwaka+Igualada+Carrer+de+Gal%C3%ADcia+15',
+    maps: 'https://maps.google.com/?q=Niwaka+Igualada+Carrer+de+Gal%C3%ADcia+15',
+    tags: ['Sushi', 'Nigiri flambé', 'Gyoza', 'Mochi', 'Yakisoba'],
+    dishes: ['Nigiri de saumon flambé', 'Gyoza de poulet', 'Yakisoba', 'Mochi maison', 'Sashimi de thon bluefin', 'Ceviche fusion'],
+    desc: 'La référence absolue du sushi à Igualada — et sans doute dans un rayon de 60 km. Installé Carrer de Galícia depuis plusieurs années, Niwaka a construit une réputation solide sur la qualité irréprochable de ses ingrédients : saumon, thon bluefin, anguille, foie gras. Le nigiri de saumon flambé est unanimement cité. La salle est sobre et apaisante, les places se réservent.',
+    hours: [['Mardi–Dimanche déjeuner', '13:00 – 15:30'], ['Jeudi–Samedi dîner', '20:00 – 22:30'], ['Lundi', 'Fermé']],
+    images: [
+      'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=900&q=85',
+      'https://images.unsplash.com/photo-1562802378-063ec186a863?w=900&q=85',
+    ]
+  },
+  lapala: {
+    cat: 'Restaurant · Cuisine catalane',
+    name: 'La Pala',
+    badge: 'Traditionnel',
+    rating: 4.3,
+    reviews: 180,
+    price: '€€',
+    addr: 'Igualada & Sant Pere Sallavinera, Anoia',
+    phone: 'À demander sur place',
+    website: 'https://maps.google.com/?q=La+Pala+Igualada',
+    maps: 'https://maps.google.com/?q=La+Pala+Igualada',
+    tags: ['Braise de bois', 'Cuisine catalane', 'Calçotada', 'Chasse', 'Postre casero'],
+    dishes: ['Cordero a la brasa', 'Calçots grillés', 'Entrecot de bœuf', 'Champignons sautés', 'Tarte au fromage', 'Crema catalana'],
+    desc: 'Cuisine de marché catalane, braises au bois de chêne, produits locaux et de saison. La carte tourne selon les arrivages : gibier en automne, calçots en hiver, légumes du potager en été. L\'ambiance est familiale, la salle grande et lumineuse avec cheminée. Menú de fin de semaine à 15 € vin inclus — un rapport qualité-prix difficile à battre dans l\'Anoia.',
+    hours: [['Lundi–Vendredi', '13:00 – 15:30'], ['Samedi–Dimanche', '13:00 – 16:00'], ['Soir', 'Sur réservation groupes']],
+    images: [
+      'https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=85',
+      'https://images.unsplash.com/photo-1558030006-450675393462?w=900&q=85',
+      'https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?w=900&q=85',
+    ]
+  },
+  caprici: {
+    cat: 'Bar à tapas · Cuisine créative',
+    name: 'El Caprici',
+    badge: '★ Incontournable',
+    rating: 4.5,
+    reviews: 867,
+    price: '€€',
+    addr: 'Carrer de Sant Roc, 11, 08700 Igualada',
+    phone: '+34 931 84 47 01',
+    website: 'https://maps.google.com/?q=El+Caprici+Igualada+Sant+Roc',
+    maps: 'https://maps.google.com/?q=El+Caprici+Igualada+Sant+Roc',
+    tags: ['Tapas', 'Pulpo', 'Arros melós', 'Terrasse', 'Belle place'],
+    dishes: ['Pulpo a la brasa', 'Arros caldós de marisc', 'Croquetes caseres', 'Tataki de tonyina', 'Carpaccio de gamba', 'Tarta de formatge'],
+    desc: 'El Caprici est l\'une des meilleures tables d\'Igualada, installée sur l\'une des plus belles places de la ville. Cuisine créative entre tradition catalane et audace contemporaine : le pulpo à la brasa, les croquettes maison, et surtout l\'arros caldós aux fruits de mer sont unanimement salués. La terrasse est idéale aux beaux jours. Propriétaires passionnés, accueil chaleureux. Réservation recommandée.',
+    hours: [['Mercredi–Jeudi', '13:00 – 15:30'], ['Jeudi–Samedi soir', '20:30 – 22:30'], ['Vendredi–Samedi', '13:00 – 15:30 / 20:30 – 23:00'], ['Dimanche', '13:00 – 15:30'], ['Lundi–Mardi', 'Fermé']],
+    images: [
+      'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=85',
+      'https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=900&q=85',
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85',
+    ]
+  },
+  ouComballa: {
+    cat: 'Bar · Copes & Shots',
+    name: "L'Ou com Balla",
+    badge: '★ Le meilleur bar',
+    rating: 4.5,
+    reviews: 363,
+    price: '€€',
+    addr: 'Carrer Sant Jaume, 3, 08700 Igualada',
+    phone: '+34 621 22 10 84',
+    website: 'https://maps.google.com/?q=L%27Ou+com+Balla+Igualada',
+    maps: 'https://maps.google.com/?q=L%27Ou+com+Balla+Igualada',
+    tags: ['Shots épicés', 'Cocktails', 'Tapas', 'Terrasse', 'Ambiance festive'],
+    dishes: ['Shots épicés maison', 'Bière artisanale', 'Gin tonic', 'Bocadillos originaux', 'Tapas créatives', 'Cocktails maison'],
+    desc: 'Le meilleur bar d\'Igualada, sans aucun doute. L\'Ou com Balla est une institution du centre-ville : ambiance chaleureuse, musique bien choisie et surtout les fameux shots épicés maison — une spécialité de la maison qui surprend toujours les nouveaux venus. Le barmaid (et toute l\'équipe) vous accueille systématiquement avec le sourire. Terrasse sur une rue piétonne. Impossible de passer une soirée à Igualada sans y faire un tour.',
+    hours: [['Mercredi–Jeudi', '18:00 – 01:00'], ['Vendredi–Samedi', '18:00 – 03:00'], ['Dimanche', '18:00 – 00:00'], ['Lundi–Mardi', 'Fermé']],
+    images: [
+      'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900&q=85',
+      'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=85',
+      'https://images.unsplash.com/photo-1481833761820-0509d3217039?w=900&q=85',
+    ]
+  },
+  ingravita: {
+    cat: 'Sport · Escalade indoor',
+    name: 'Ingravita Rocòdrom',
+    badge: '★ Unique en Catalogne',
+    rating: 4.6,
+    reviews: 116,
+    price: '€€',
+    addr: 'Carrer Sebastià Artés, 29, 08700 Igualada',
+    phone: '+34 937 49 57 79',
+    website: 'https://ingravita.cat',
+    maps: 'https://maps.google.com/?q=Ingravita+Igualada+Carrer+Sebasti%C3%A0+Art%C3%A9s+29',
+    tags: ['Escalade', 'Boulder', 'Corde', 'Tous niveaux', 'Poke restaurant'],
+    dishes: [],
+    desc: 'Ingravita est le rocòdrom (salle d\'escalade indoor) le plus haut de Catalogne, installé dans une ancienne usine textile du début du XXe siècle. Sur 3 niveaux, le site propose plus de 40 voies de corde jusqu\'à 17 mètres de hauteur, 4 espaces de boulder de niveaux différents, un Moonboard pour l\'entraînement intensif, et un gymnase. Tout niveaux, des débutants aux grimpeurs expérimentés. Sur place : poke restaurant, cafétéria et boutique d\'équipement d\'escalade.',
+    hours: [['Lundi–Vendredi', '10:00 – 22:30'], ['Samedi', '10:00 – 21:00'], ['Dimanche', '10:00 – 20:00']],
+    images: [
+      'https://images.unsplash.com/photo-1522163182402-834f871fd851?w=900&q=85',
+    ]
+  },
+  passadis: {
+    cat: 'Restaurant · Tapas catalanes',
+    name: 'El Passadís',
+    badge: 'Rapport qualité-prix',
+    rating: 4.0,
+    reviews: 107,
+    price: '€€',
+    addr: 'Igualada, Anoia',
+    phone: 'Voir Google Maps',
+    website: 'https://maps.google.com/?q=El+Passad%C3%ADs+Igualada',
+    maps: 'https://maps.google.com/?q=El+Passad%C3%ADs+Igualada',
+    tags: ['Tapas', 'Salmorejo', 'Botifarra', 'Fruits de mer', 'Prix doux'],
+    dishes: ['Salmorejo cordouan', 'Botifarra grillée', 'Carpaccio de pinya', 'Patatas bravas', 'Croquetas de jamón', 'Clams à la marinière'],
+    desc: 'Petite salle conviviale et animée, service sans chichi, tapas bien exécutées. El Passadís est l\'adresse de quartier que les habitués défendent jalousement. Salmorejo, botifarra, carpaccio de pinya — la carte va droit au but. Prix honnêtes, portions généreuses, clientèle de fidèles. Le type d\'endroit où on revient régulièrement sans se poser de questions.',
+    hours: [['Mardi–Dimanche', '13:00 – 15:30'], ['Jeudi–Samedi soir', '20:00 – 22:30'], ['Lundi', 'Fermé']],
+    images: [
+      'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=85',
+      'https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=900&q=85',
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85',
+    ]
+  },
+  museo: {
+    cat: 'Musée · Patrimoine industriel',
+    name: 'Museu de la Pell d\'Igualada',
+    badge: '★ Incontournable',
+    rating: 4.7,
+    reviews: 320,
+    price: '€',
+    addr: 'Igualada, Anoia',
+    phone: '+34 938 04 60 84',
+    website: 'https://www.museupell.cat',
+    maps: 'https://maps.google.com/?q=Museu+de+la+Pell+Igualada',
+    tags: ['Tannage', 'Cuir', 'Histoire industrielle', 'Architecture', 'Patrimoine'],
+    dishes: [],
+    desc: 'Installé dans une ancienne tannerie de la fin du XIXe siècle, le Museu de la Pell d\'Igualada retrace l\'histoire du cuir catalan depuis les techniques de tannage végétal et au chrome jusqu\'aux procédés industriels contemporains. Trois sections distinctes : la tannerie historique et ses bassins de travail, le cuir dans l\'histoire de la civilisation, et un espace dédié à l\'univers contemporain de la maroquinerie et de la mode. Collection d\'outils, de peaux, de machines et d\'archives remarquable. Référence internationale pour les professionnels du secteur.',
+    hours: [['Mardi–Samedi', '10:00 – 14:00 / 16:00 – 19:00'], ['Dimanche', '10:00 – 14:00'], ['Lundi', 'Fermé']],
+    images: []
+  },
+  globus: {
+    cat: 'Activité · Montgolfière',
+    name: 'Globus Kon-Tiki',
+    badge: '★ Must-do',
+    rating: 4.9,
+    reviews: 410,
+    price: '€€€',
+    addr: 'Igualada, Vallée de l\'Anoia',
+    phone: '+34 938 04 66 34',
+    website: 'https://globuskontiki.com',
+    maps: 'https://maps.google.com/?q=Globus+Kon-Tiki+Igualada',
+    tags: ['Montgolfière', 'Vue panoramique', 'Aventure', 'Famille', 'Expérience unique'],
+    dishes: [],
+    desc: 'Igualada est l\'une des capitales mondiales de la montgolfière — le Festival Internacional del Globus en juin en est la preuve chaque année. Globus Kon-Tiki est l\'opérateur de référence, avec plusieurs décennies d\'expérience. Un vol au lever du soleil sur la vallée de l\'Anoia, entre les reliefs de l\'Anoia et le massif de Montserrat en toile de fond, reste une expérience rare. Réservation indispensable.',
+    hours: [['Vols au lever du soleil', 'Sur réservation · toute l\'année'], ['Météo', 'Conditions variables · confirmation la veille']],
+    images: [
+      'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=900&q=85',
+    ]
+  },
+  cementiri: {
+    cat: 'Architecture · Contemporaine — À visiter à Igualada',
+    name: 'Cimetière d\'Igualada — Miralles & Pinós',
+    badge: '🏛️ À visiter',
+    rating: 4.8,
+    reviews: 195,
+    price: 'Gratuit',
+    addr: 'Camí del Cementiri, 08700 Igualada',
+    phone: 'Mairie d\'Igualada',
+    website: 'https://maps.google.com/?q=Cementiri+Nou+Igualada+Miralles',
+    maps: 'https://maps.google.com/?q=Cementiri+Nou+Igualada',
+    tags: ['Enric Miralles', 'Carme Pinós', 'MoMA New York', '1994', 'Entrée libre'],
+    dishes: [],
+    desc: 'Le cimetière d\'Igualada est l\'une des œuvres architecturales contemporaines les plus célébrées au monde. Conçu par Enric Miralles et Carme Pinós entre 1985 et 1994, il figure dans les collections permanentes du MoMA de New York. Des terrasses de béton brut et métal rouillé s\'intègrent dans la topographie naturelle comme si elles y avaient toujours appartenu. Une visite silencieuse, inattendue et puissante — entrée entièrement gratuite. À ne rater sous aucun prétexte si vous êtes curieux d\'architecture.',
+    hours: [['Tous les jours', '08:00 – 20:00'], ['Entrée', 'Gratuite']],
+    images: []
+  },
+  montserrat: {
+    cat: 'Excursion · Monastère bénédictin',
+    name: 'Monastère de Montserrat',
+    badge: '★ Incontournable absolu',
+    rating: 4.8,
+    reviews: 12500,
+    price: 'Gratuit (entrée)',
+    addr: '~30 min d\'Igualada en voiture',
+    phone: '+34 938 77 77 66',
+    website: 'https://www.montserratvisita.com',
+    maps: 'https://maps.google.com/?q=Monestir+de+Montserrat',
+    tags: ['Monastère', 'Randonnée', 'Coucher de soleil', 'Vierge Noire', 'Nonnes'],
+    dishes: [],
+    desc: 'Le cœur spirituel de la Catalogne. Fondé au Xe siècle, le monastère bénédictin abrite la "Moreneta", la Vierge Noire. Vous pourrez croiser les sœurs bénédictines dans les allées du monastère — une rencontre rare. 🌅 Pour le coucher de soleil : montez vers Sant Joan ou sur le sentier de Sant Jeroni, c\'est le meilleur poste de vue. 🚗 En voiture (~30 min) : C-37 direction El Bruc → panneaux Montserrat. Parking payant au monastère. 🥾 À pied : Camí de Sant Jaume depuis Igualada (~22 km, 5-7h, balisage GR). ⚠️ Aucun transport en commun direct depuis Igualada.',
+    hours: [['Basilique', '07:30 – 20:00 tous les jours'], ['Musée', '10:00 – 17:45'], ['Parking', 'Payant · ouvert toute l\'année']],
+    images: []
+  },
+  malasartes: {
+    cat: 'Tatouage · Studio d\'artistes',
+    name: 'Malas Artes Tattoo',
+    badge: '★ Tatoueur recommandé',
+    rating: 4.8,
+    reviews: 75,
+    price: '€–€€',
+    addr: 'Av. de Barcelona, 38, 08700 Igualada',
+    phone: 'Via Instagram ou site web',
+    website: 'https://malasartestattoo.es',
+    maps: 'https://maps.google.com/?q=Malas+Artes+Tattoo+Igualada+Av+Barcelona+38',
+    tags: ['Tatouage', 'Sur-mesure', '+10 ans', 'Accueillant', 'Prix doux'],
+    dishes: [],
+    desc: 'Le studio de tatouage incontournable d\'Igualada. Plus de 10 ans d\'expérience, une équipe d\'artistes (majoritairement féminines) passionnées, solaires et incroyablement accueillantes — la tatoueuse vous mettra à l\'aise dès la première seconde. Chaque tatouage est travaillé avec vous, de l\'esquisse au résultat final. Spécialités : réalisme, blackwork, minimalisme, designs sur-mesure. Studio irréprochable côté hygiène. Prix vraiment accessibles pour un niveau artistique hors du commun. Réservation par Instagram (@malasartestattoostudio) ou via le site.',
+    hours: [['Mardi–Vendredi', '10:00–13:00 / 16:00–20:00'], ['Samedi', '10:00–13:00'], ['Dimanche–Lundi', 'Fermé']],
+    images: []
+  }
+};
+
+/* ─── MODAL LOGIC ─── */
+let currentGalleryIndex = 0;
+let currentPlace = null;
+
+function openModal(id) {
+  const p = places[id];
+  if (!p) return;
+  currentPlace = p;
+  currentGalleryIndex = 0;
+
+  // Build gallery
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = `
+    <div class="gallery-badge">${p.badge}</div>
+    ${p.images.map((src, i) => `
+      <img class="gallery-img ${i === 0 ? 'active' : ''}" src="${src}" alt="${p.name} photo ${i+1}" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80'">
+    `).join('')}
+    ${p.images.length > 1 ? `
+      <button class="gallery-prev" onclick="galleryMove(-1)" aria-label="Précédent">‹</button>
+      <button class="gallery-next" onclick="galleryMove(1)" aria-label="Suivant">›</button>
+      <div class="gallery-dots">
+        ${p.images.map((_, i) => `<div class="gallery-dot ${i===0?'active':''}" onclick="galleryGo(${i})"></div>`).join('')}
+      </div>
+    ` : ''}
+  `;
+
+  // Build info
+  const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating % 1 >= .5 ? '½' : '');
+  const hoursHTML = p.hours.map(([d,h]) => `<div class="modal-hours-row"><span>${d}</span><span>${h}</span></div>`).join('');
+  const dishesHTML = p.dishes.length ? `
+    <div class="modal-divider"></div>
+    <div class="modal-dishes-label">À la carte</div>
+    <div class="modal-dishes">${p.dishes.map(d => `<span class="dish-tag">${d}</span>`).join('')}</div>
+  ` : '';
+
+  document.getElementById('modalInfo').innerHTML = `
+    <div class="modal-cat">${p.cat}</div>
+    <div class="modal-name">${p.name}</div>
+    <div class="modal-stars">
+      <span class="stars">${stars}</span>
+      <span class="stars-count">${p.rating} · ${p.reviews} avis</span>
+      <span class="modal-price"><span class="price-pill">${p.price}</span></span>
+    </div>
+    <div class="modal-tags">${p.tags.map(t => `<span class="mtag">${t}</span>`).join('')}</div>
+    <div class="modal-divider"></div>
+    <div class="modal-address">
+      <span class="modal-address-icon">📍</span>
+      <span class="modal-address-text">${p.addr}</span>
+    </div>
+    ${p.phone !== 'À demander sur place' && p.phone !== 'Voir Google Maps' && p.phone !== 'Voir l\'Ateneu Igualadí' && p.phone !== 'Mairie d\'Igualada' ? `
+      <div class="modal-phone">
+        <span class="modal-phone-icon">📞</span>
+        <span class="modal-phone-text"><a href="tel:${p.phone}" style="color:inherit;text-decoration:none">${p.phone}</a></span>
+      </div>
+    ` : ''}
+    <div class="modal-divider"></div>
+    <div class="modal-desc-label">À propos</div>
+    <div class="modal-desc">${p.desc}</div>
+    ${dishesHTML}
+    <div class="modal-divider"></div>
+    <div class="modal-hours"><div class="modal-hours-label">Horaires</div>${hoursHTML}</div>
+    <div class="modal-actions">
+      <a href="${p.maps}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">📍 Voir sur Google Maps</a>
+      ${p.website && p.website !== p.maps ? `<a href="${p.website}" target="_blank" rel="noopener" class="modal-btn modal-btn-secondary">🌐 Site web</a>` : ''}
+    </div>
+  `;
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function galleryMove(dir) {
+  if (!currentPlace) return;
+  const imgs = document.querySelectorAll('.gallery-img');
+  const dots = document.querySelectorAll('.gallery-dot');
+  imgs[currentGalleryIndex].classList.remove('active');
+  if (dots[currentGalleryIndex]) dots[currentGalleryIndex].classList.remove('active');
+  currentGalleryIndex = (currentGalleryIndex + dir + imgs.length) % imgs.length;
+  imgs[currentGalleryIndex].classList.add('active');
+  if (dots[currentGalleryIndex]) dots[currentGalleryIndex].classList.add('active');
+}
+
+function galleryGo(i) {
+  const imgs = document.querySelectorAll('.gallery-img');
+  const dots = document.querySelectorAll('.gallery-dot');
+  imgs[currentGalleryIndex].classList.remove('active');
+  if (dots[currentGalleryIndex]) dots[currentGalleryIndex].classList.remove('active');
+  currentGalleryIndex = i;
+  imgs[i].classList.add('active');
+  if (dots[i]) dots[i].classList.add('active');
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modal').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowLeft') galleryMove(-1);
+  if (e.key === 'ArrowRight') galleryMove(1);
+});
+
+/* ─── FILTER CHIPS ─── */
+document.getElementById('filterChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  const cat = chip.dataset.cat;
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (cat === 'tous' || card.dataset.cat === cat) ? '' : 'none';
+  });
+});
+
+/* ─── SEARCH ─── */
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+  if (!q) {
+    // re-apply current chip filter
+    const active = document.querySelector('.chip.active');
+    if (active && active.dataset.cat !== 'tous') {
+      document.querySelectorAll('.card').forEach(card => {
+        if (card.dataset.cat !== active.dataset.cat) card.style.display = 'none';
+      });
+    }
+  }
+});
+
+/* ─── SCROLL ANIMATION ─── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+/* ─── TOP ITEMS fade ─── */
+document.querySelectorAll('.top-item, .scard, .evitem, .ccard, .hcard').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+
+const io2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.top-item, .scard, .evitem, .ccard, .hcard').forEach(el => io2.observe(el));
+
+/* ─── TRANSPORT ─── */
+const transportData={train:{title:'🚂 Train FGC R6',html:`<div class="tsec"><div class="tlabel">Ligne</div><div class="tval"><strong style="color:var(--creme)">FGC R6</strong> · Barcelona Plaça Espanya ↔ Igualada<br>Direct · ~1h30 · Toutes les heures</div></div><div class="tsec"><div class="tlabel">Prix indicatif</div><div class="tval">~9€–14€ l'aller · Carnet T-Casual accepté</div></div><div class="tsec"><div class="tlabel">Départ d'Igualada</div><div class="tval" style="font-size:11px">Gare FGC Igualada · Carrer de Sant Pau</div></div><div class="tsec"><div class="tlabel">Départ de Barcelone</div><div class="tval" style="font-size:11px">Plaça Espanya (métro L1, L3)</div></div><div class="thead">🟠 Igualada → Barcelone (semaine)</div><div class="trow"><span class="ttime">05:40</span><span class="tarr">→ Pl. Espanya ~07:10</span></div><div class="trow"><span class="ttime">06:20</span><span class="tarr">→ Pl. Espanya ~07:50</span></div><div class="trow"><span class="ttime">06:40</span><span class="tarr">→ Pl. Espanya ~08:10</span></div><div class="trow"><span class="ttime">07:20</span><span class="tarr">→ Pl. Espanya ~08:50</span></div><div class="trow" style="opacity:.55"><span class="ttime" style="font-size:14px">puis toutes les heures</span><span class="tarr">environ à :20 et :40</span></div><div class="trow"><span class="ttime">20:20</span><span class="tarr">→ Pl. Espanya ~21:50</span></div><div class="trow"><span class="ttime">21:20</span><span class="tarr">→ Pl. Espanya ~22:50</span></div><div class="trow"><span class="ttime">22:11</span><span class="tarr">→ Pl. Espanya ~23:41 ⚠ Dernier</span></div><div class="thead">🔵 Barcelone → Igualada (semaine)</div><div class="trow"><span class="ttime">06:09</span><span class="tarr">→ Igualada ~07:39 · Premier</span></div><div class="trow" style="opacity:.55"><span class="ttime" style="font-size:14px">puis toutes les heures</span><span class="tarr">environ à :09 ou :20</span></div><div class="trow"><span class="ttime">21:09</span><span class="tarr">→ Igualada ~22:39</span></div><div class="trow"><span class="ttime">22:00</span><span class="tarr">→ Igualada ~23:30 ⚠ Dernier</span></div><div class="thead">Week-end & jours fériés</div><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.7;margin-bottom:16px">Fréquence réduite : 1 train/heure dès 6h20. Dernier train identique.</div><div style="padding:12px 14px;background:rgba(212,148,58,.1);border-left:2px solid var(--ocre)"><div style="font-size:11px;color:var(--ocre);font-weight:500;margin-bottom:3px">📱 Temps réel</div><div style="font-size:12px;color:var(--gris);font-weight:300">Consultez <strong style="color:var(--creme)">fgc.cat</strong> ou l'app <strong style="color:var(--creme)">Moovit</strong></div></div>`},bus:{title:'🚌 Bus Monbus E5',html:`<div class="tsec"><div class="tlabel">Ligne</div><div class="tval"><strong style="color:var(--creme)">Monbus E5</strong> · Igualada ↔ Barcelona<br>Direct · ~1h05 · Plus rapide que le train</div></div><div class="tsec"><div class="tlabel">Prix indicatif</div><div class="tval">~9€–14€ l'aller</div></div><div class="tsec"><div class="tlabel">Arrêt Igualada</div><div class="tval" style="font-size:11px"><strong style="color:var(--creme)">Pg. Verdaguer, 46</strong> (Antic Correus) · Centre-ville</div></div><div class="thead">⏱ Fréquence</div><div style="font-size:13px;color:var(--gris);font-weight:300;line-height:1.7;margin-bottom:16px">Environ 1 bus par heure dans les deux sens. Premier départ très tôt le matin, dernier bus vers 22h30.</div><div class="thead">💡 Train ou Bus ?</div><div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:14px 16px;margin-bottom:16px"><div style="display:flex;gap:12px;margin-bottom:10px"><span style="font-size:18px">🚂</span><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6"><strong style="color:var(--creme)">Train FGC</strong> — Plus confortable, arrivée Plaça Espanya (métro L1/L3). Idéal avec bagages.</div></div><div style="display:flex;gap:12px"><span style="font-size:18px">🚌</span><div style="font-size:12px;color:var(--gris);font-weight:300;line-height:1.6"><strong style="color:var(--creme)">Bus Monbus</strong> — 25 min plus rapide, plusieurs arrêts utiles en ville.</div></div></div><div style="padding:12px 14px;background:rgba(212,148,58,.1);border-left:2px solid var(--ocre)"><div style="font-size:11px;color:var(--ocre);font-weight:500;margin-bottom:3px">📱 Réservation & horaires</div><div style="font-size:12px;color:var(--gris);font-weight:300">Consultez <strong style="color:var(--creme)">monbus.es</strong> ou <strong style="color:var(--creme)">rome2rio.com</strong></div></div>`}};
+function openTransport(t){const d=transportData[t];document.getElementById('transport-title').innerHTML=d.title;document.getElementById('transport-body').innerHTML=d.html;document.getElementById('transport-modal').classList.add('open');document.getElementById('transport-overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeTransport(){document.getElementById('transport-modal').classList.remove('open');document.getElementById('transport-overlay').classList.remove('open');document.body.style.overflow=''}
+
+/* ─── NEWSLETTER ─── */
+function handleNl(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('nl-ok').style.display = 'block';
+}
+</script>
+</body>
+</html>
